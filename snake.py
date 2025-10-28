@@ -34,12 +34,21 @@ while running:
     # xxx ici c'est discutable, car si on tape 'q'
     # on va quand même changer de couleur avant de sortir...
 
-    random_color = (randint(0, 255), randint(0, 255), randint(0, 255))
-    screen.fill(random_color)
+    #random_color = (randint(0, 255), randint(0, 255), randint(0, 255))
+    #screen.fill(random_color)
     pg.display.update()
 
 
-# Enfin on rajoute un appel à pg.quit()
-# Cet appel va permettre à Pygame de "bien s'éteindre" et éviter des bugs sous Windows
-pg.quit()
 
+    screen.fill((0,0,0))
+    width,height=20,20
+    for k in range(30):
+        for i in range(30):
+            x,y=20*k,20*i
+            rect = pg.Rect(x,y,width,height)
+            if (k+i)%2==0:
+                colour=(0,0,0)
+            else:
+                colour=(255,255,255)
+            pg.draw.rect(screen,colour,rect)
+pg.display.update()
