@@ -14,6 +14,7 @@ clock = pg.time.Clock()
 # les coordonnées du corps du serpent
 snake = [(10, 15),(11, 15),(12, 15),]
 direction = (1, 0)
+fruit=(10,10)
 def drawsnake(snake):
     for segment in snake:
         x, y = segment
@@ -28,6 +29,15 @@ def movesnake(snake,direction):
         snake.pop(0)
         return(snake)
 
+def drawfruit(fruit):
+    x,y=fruit
+    rect pg.Rect(x*20,y*20,20,20)
+    pg.draw.rect(screen,(0,255,0),rect)
+    return
+
+def gameover(snake):
+    if snake[-1] in snake[:-1]:
+        f
 # on rajoute une condition à la boucle: si on la passe à False le programme s'arrête
 running = True
 while running:
@@ -78,6 +88,7 @@ while running:
 
     drawsnake(snake)
     movesnake(snake,direction)
+    drawfruit(fruit)
 
 
     
