@@ -9,9 +9,24 @@ from random import randint
 import pygame as pg
 
 pg.init()
-screen = pg.display.set_mode((400, 300))
+screen = pg.display.set_mode((400, 400))
 clock = pg.time.Clock()
-
+# les coordonnées du corps du serpent
+snake = [(10, 15),(11, 15),(12, 15),]
+direction = (1, 0)
+def drawsnake(snake):
+    for segment in snake:
+        x, y = segment
+        rect=pg.Rect(x*20,y*20,20,20)
+        pg.draw.rect(screen,(255,0,0),rect)
+    return
+def movesnake(snake,direction):
+        head_x,head_y=snake[-1]
+        dir_x,dir_y=direction
+        new_head=(head_x+dir_x,head_y+dir_y)
+        snake.append(new_head)
+        snake.pop(0)
+        return(snake)
 # on rajoute une condition à la boucle: si on la passe à False le programme s'arrête
 running = True
 while running:
@@ -51,4 +66,15 @@ while running:
             else:
                 colour=(255,255,255)
             pg.draw.rect(screen,colour,rect)
+
+    drawsnake(snake)
+    movesnake(snake,direction)
+
+
+    
 pg.display.update()
+
+
+# Enfin on rajoute un appel à pg.quit()
+# Cet appel va permettre à Pygame de "bien s'éteindre" et éviter des bugs sous Windows
+pg.quit()
