@@ -27,6 +27,7 @@ def movesnake(snake,direction):
         snake.append(new_head)
         snake.pop(0)
         return(snake)
+
 # on rajoute une condition à la boucle: si on la passe à False le programme s'arrête
 running = True
 while running:
@@ -45,6 +46,14 @@ while running:
             # si la touche est "Q" on veut quitter le programme
             if event.key == pg.K_q:
                 running = False
+            elif event.key==pg.K_UP:
+                direction=(0,-1)
+            elif event.key==pg.K_DOWN:
+                direction=(0,1)
+            elif event.key==pg.K_LEFT:
+                direction=(-1,0)
+            elif event.key==pg.K_RIGHT:
+                direction=(1,0)
 
     # xxx ici c'est discutable, car si on tape 'q'
     # on va quand même changer de couleur avant de sortir...
